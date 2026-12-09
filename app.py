@@ -6,6 +6,7 @@ Uso por terminal (CLI):
 
 Uso como interfaz web (Gradio):
     python app.py --web
+    python app.py --web --share   # genera link público temporal (*.gradio.live)
 """
 
 from __future__ import annotations
@@ -83,7 +84,7 @@ def _render_gradcam_overlay(img_original: Image.Image, gradcam: np.ndarray, size
     return (overlay * 255).astype(np.uint8)
 
 
-def lanzar_web(umbral_inicial: float = DEFAULT_UMBRAL_CONFIANZA) -> None:
+def lanzar_web(umbral_inicial: float = DEFAULT_UMBRAL_CONFIANZA, share: bool = False) -> None:
     import gradio as gr
 
     cnn = cargar_modelo("CNN")
@@ -130,7 +131,7 @@ def lanzar_web(umbral_inicial: float = DEFAULT_UMBRAL_CONFIANZA) -> None:
         ),
         flagging_mode="never",
     )
-    demo.launch()
+    demo.launch(share=share)
 
 
 def main() -> None:
@@ -140,10 +141,11 @@ def main() -> None:
     parser.add_argument("--comparar-mlp", action="store_true", help="Incluir predicción del modelo base MLP")
     parser.add_argument("--guardar-ficha", type=str, help="Ruta para guardar la ficha visual con Grad-CAM")
     parser.add_argument("--web", action="store_true", help="Iniciar interfaz web interactiva con Gradio")
+    parser.add_argument("--share", action="store_true", help="Generar enlace público temporal de Gradio (útil en Colab)")
     args = parser.parse_args()
 
-    if args.web:
-        lanzar_web(args.umbral)
+    if args.web or args.share:
+        lanzar_web(args.umbral, share=args.share)
     elif args.imagen:
         ejecutar_cli(args)
     else:
