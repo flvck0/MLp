@@ -208,7 +208,7 @@ MLp/
 ├── README.md                        documentación técnica principal EFT
 ├── requirements.txt                 dependencias reproducibles del proyecto
 ├── app.py                           prototipo CLI e interfaz web Gradio
-├── presentacion_eft.md              guía de láminas (con CRISP-DM) y defensa oral
+├── presentacion_eft.pptx            presentación EFT (13 láminas, incluye CRISP-DM y prototipo)
 ├── src/
 │   └── prototipo.py                 carga de modelos, preprocesamiento, inferencia y Grad-CAM
 ├── notebooks/
