@@ -1,0 +1,12 @@
+tensorflow>=2.16
+numpy
+pandas
+pillow
+matplotlib
+seaborn
+scikit-learn
+scipy
+scikit-image
+lime
+gradio>=4.0
+jupyter
