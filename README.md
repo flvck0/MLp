@@ -224,8 +224,13 @@ MLp/
 ├── informe_ep2.md                   informe histórico EP2
 └── informe_ep3.md                   informe histórico EP3
 ```
+### Como ver el prototipo en web facil y rapido con google colab
+!git clone https://github.com/flvck0/MLp.git
+!pip install -q gradio
+%cd MLp
+!python app.py --web --share
 
-### Cómo probar el prototipo funcional de inmediato (sin descargar todo el dataset)
+### Cómo probar el prototipo en terminal funcional de inmediato (sin descargar todo el dataset)
 
 1. Instala las dependencias:
    ```bash
